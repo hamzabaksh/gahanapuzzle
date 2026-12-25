@@ -1,0 +1,608 @@
+/* Basic Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: linear-gradient(
+        180deg,
+        #20adfa,
+        #62d5ff,
+        #c6f5ff
+    );
+    overflow-x: hidden;
+    position: relative;
+}
+
+
+/* Main Layout */
+
+.home {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    padding: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Logo */
+
+.logo-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    width: min(48vw, 550px);
+    height: auto;
+    animation: floating 3s ease-in-out infinite;
+    filter: drop-shadow(
+        0 20px 15px rgba(40, 60, 120, 0.2)
+    );
+}
+
+
+/* Floating Animation */
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+
+}
+
+
+/* Menu */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: min(320px, 36vw);
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 900;
+    transition: transform 0.2s ease,
+                filter 0.2s ease;
+}
+
+
+/* Play Button */
+
+.play-btn {
+    padding: 23px;
+    font-size: 40px;
+    color: white;
+
+    background: linear-gradient(
+        180deg,
+        #d65aff,
+        #a019ef,
+        #7900d6
+    );
+
+    box-shadow:
+        0 10px 0 #5800a3,
+        0 18px 25px #326daf55,
+        inset 0 4px 5px #ffffff77;
+
+    border: 3px solid #df93ff;
+
+    text-shadow: 0 4px 0 #6500ae;
+}
+
+
+/* How to Play Button */
+
+.help-btn {
+    padding: 21px;
+    font-size: 28px;
+    color: #321264;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #ececff
+    );
+
+    box-shadow:
+        0 9px 0 #b2afd9,
+        0 15px 22px #326daf44;
+
+    border: 3px solid white;
+}
+
+
+/* Button Effects */
+
+button:hover {
+    transform: translateY(-5px) scale(1.04);
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: translateY(5px) scale(0.97);
+}
+
+
+/* Clouds */
+
+.cloud {
+    position: absolute;
+    width: 180px;
+    height: 55px;
+
+    background: white;
+    border-radius: 100px;
+
+    opacity: 0.85;
+
+    box-shadow:
+        inset 0 -10px 15px #d5eaff;
+
+    animation: cloudMove 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 80px;
+    height: 80px;
+    top: -35px;
+    left: 25px;
+}
+
+.cloud::after {
+    width: 100px;
+    height: 100px;
+    top: -50px;
+    right: 20px;
+}
+
+.cloud1 {
+    top: 15%;
+    left: 5%;
+}
+
+.cloud2 {
+    top: 22%;
+    right: 5%;
+    animation-delay: -2s;
+}
+
+.cloud3 {
+    bottom: 10%;
+    left: -40px;
+    animation-delay: -4s;
+}
+
+.cloud4 {
+    bottom: 15%;
+    right: -30px;
+    animation-delay: -6s;
+}
+
+@keyframes cloudMove {
+
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(25px);
+    }
+
+}
+
+
+/* How to Play Popup */
+
+dialog {
+    margin: auto;
+    padding: 35px;
+    width: min(90%, 420px);
+
+    border: 4px solid #ffffff;
+    border-radius: 30px;
+
+    background: #f8f6ff;
+    color: #321264;
+
+    box-shadow: 0 15px 40px #32126455;
+}
+
+dialog::backdrop {
+    background: rgba(21, 33, 74, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+dialog h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+dialog p {
+    margin: 18px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.close-btn {
+    margin-top: 20px;
+    background: #9026ed;
+    color: white;
+    padding: 15px;
+    font-size: 22px;
+    box-shadow: 0 6px 0 #5e0eb7;
+}
+
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .home {
+        flex-direction: column;
+        gap: 35px;
+        padding: 30px 20px;
+    }
+
+    .logo {
+        width: min(88vw, 390px);
+    }
+
+    .menu {
+        width: min(85vw, 320px);
+        gap: 24px;
+    }
+
+    .play-btn {
+        font-size: 32px;
+        padding: 18px;
+    }
+
+    .help-btn {
+        font-size: 23px;
+        padding: 17px;
+    }
+
+    .cloud {
+        opacity: 0.55;
+        scale: 0.65;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none;
+        transition: none;
+    }
+
+}
+
+/* ==========================
+   HOME SCREEN UPGRADE
+========================== */
+
+.top-bar {
+
+    position: absolute;
+
+    top: 25px;
+    left: 0;
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 5%;
+
+    z-index: 5;
+}
+
+
+/* Star Counter */
+
+.star-counter {
+
+    background: linear-gradient(
+        #ffffff,
+        #fff5d0
+    );
+
+    color: #573300;
+
+    padding: 14px 24px;
+
+    border-radius: 35px;
+
+    font-size: 23px;
+
+    font-weight: 900;
+
+    border: 3px solid white;
+
+    box-shadow:
+        0 6px 0 #e9b947,
+        0 10px 20px #23658c44;
+}
+
+
+/* Settings Button */
+
+.settings-btn {
+
+    width: 65px;
+    height: 65px;
+
+    background: white;
+
+    border: 3px solid #ffffff;
+
+    border-radius: 22px;
+
+    font-size: 32px;
+
+    box-shadow:
+        0 7px 0 #b8c9ec,
+        0 10px 20px #23658c44;
+}
+
+.settings-btn:hover {
+
+    transform: rotate(25deg) scale(1.08);
+
+}
+
+
+/* Continue Button */
+
+.continue-btn {
+
+    padding: 19px 12px;
+
+    background: linear-gradient(
+        #75f49d,
+        #20d885,
+        #10b96c
+    );
+
+    color: white;
+
+    font-size: 25px;
+
+    font-weight: 900;
+
+    border: 3px solid #a8ffca;
+
+    border-radius: 50px;
+
+    box-shadow:
+        0 8px 0 #078c50,
+        0 15px 25px #23658c44;
+
+    text-shadow: 0 2px 0 #128351;
+}
+
+
+/* Settings Information */
+
+.progress-info {
+
+    background: #eee7ff;
+
+    padding: 20px;
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+.progress-info h3 {
+
+    font-size: 27px;
+
+    color: #7e22ce;
+
+    margin-bottom: 12px;
+}
+
+.progress-info p {
+
+    margin: 10px 0;
+}
+
+
+/* Reset Button */
+
+.reset-btn {
+
+    background: linear-gradient(
+        #ff7474,
+        #ea303f
+    );
+
+    padding: 15px;
+
+    color: white;
+
+    font-size: 21px;
+
+    border-radius: 30px;
+
+    box-shadow: 0 6px 0 #b91c32;
+}
+
+
+/* Popup Improvements */
+
+dialog {
+
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+}
+
+dialog[open] {
+
+    animation: dialogOpen 0.3s ease;
+}
+
+dialog hr {
+
+    border: none;
+
+    height: 2px;
+
+    background: #e1d5ff;
+
+    margin: 20px 0;
+}
+
+dialog h3 {
+
+    text-align: center;
+
+    font-size: 23px;
+
+    color: #781ac4;
+}
+
+
+/* Popup Animation */
+
+@keyframes dialogOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.8);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+
+}
+
+
+/* Layout Adjustment */
+
+.home {
+
+    padding-top: 110px;
+
+    padding-bottom: 45px;
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    .top-bar {
+
+        top: 18px;
+
+        padding: 0 20px;
+    }
+
+    .settings-btn {
+
+        width: 52px;
+        height: 52px;
+
+        font-size: 26px;
+
+        border-radius: 17px;
+    }
+
+    .star-counter {
+
+        font-size: 18px;
+
+        padding: 12px 17px;
+    }
+
+    .continue-btn {
+
+        font-size: 22px;
+
+        padding: 17px 10px;
+    }
+
+    .home {
+
+        padding-top: 100px;
+
+        gap: 25px;
+    }
+
+    .logo {
+
+        width: min(80vw, 350px);
+    }
+
+    dialog {
+
+        padding: 25px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    dialog[open] {
+
+        animation: none;
+    }
+
+}

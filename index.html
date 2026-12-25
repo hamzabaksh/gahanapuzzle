@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gahana Puzzle</title>
+
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <link rel="stylesheet" href="home.css">
+
+</head>
+
+<body>
+
+    <!-- Background Clouds -->
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+
+
+    <!-- Top Navigation -->
+
+    <header class="top-bar">
+
+        <div class="star-counter">
+
+            ⭐ <span id="totalStars">0</span> / 60
+
+        </div>
+
+        <button class="settings-btn"
+                onclick="openSettings()"
+                aria-label="Settings">
+
+            ⚙️
+
+        </button>
+
+    </header>
+
+
+    <!-- Home Screen -->
+
+    <main class="home">
+
+        <div class="logo-section">
+
+            <img src="logo.png"
+                 alt="Gahana Puzzle"
+                 class="logo">
+
+        </div>
+
+
+        <div class="menu">
+
+            <button class="play-btn"
+                    onclick="startGame()">
+
+                ▶ Play
+
+            </button>
+
+
+            <button class="continue-btn"
+                    id="continueButton"
+                    onclick="continueGame()"
+                    hidden>
+
+                Continue Game
+
+            </button>
+
+
+            <button class="help-btn"
+                    onclick="showHelp()">
+
+                How to Play
+
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- How to Play -->
+
+    <dialog id="helpBox">
+
+        <h2>How to Play</h2>
+
+        <p>🧩 Complete 20 exciting puzzle levels.</p>
+
+        <p>❤️ You get 3 lives in each level.</p>
+
+        <p>💡 Use hints when you get stuck.</p>
+
+        <p>⭐ Earn up to 3 stars per level.</p>
+
+        <p>🔓 Complete levels to unlock new ones.</p>
+
+        <p>🔄 Retry levels to improve your score.</p>
+
+        <hr>
+
+        <h3>Game Modes</h3>
+
+        <p>1. Identify Pattern</p>
+
+        <p>2. Complete Pattern</p>
+
+        <p>3. Number Puzzle</p>
+
+        <p>4. Odd One Out</p>
+
+        <button class="close-btn"
+                onclick="closeHelp()">
+
+            Got it!
+
+        </button>
+
+    </dialog>
+
+
+    <!-- Settings -->
+
+    <dialog id="settingsBox">
+
+        <h2>Settings</h2>
+
+        <div class="progress-info">
+
+            <p>⭐ Total Stars</p>
+
+            <h3 id="settingsStars">0 / 60</h3>
+
+            <p>🔓 Levels Unlocked</p>
+
+            <h3 id="settingsLevel">1 / 20</h3>
+
+        </div>
+
+        <button class="reset-btn"
+                onclick="showReset()">
+
+            Reset Progress
+
+        </button>
+
+        <button class="close-btn"
+                onclick="closeSettings()">
+
+            Close
+
+        </button>
+
+    </dialog>
+
+
+    <!-- Reset Confirmation -->
+
+    <dialog id="resetBox">
+
+        <h2>Reset Progress?</h2>
+
+        <p>
+            All your earned stars and unlocked
+            levels will be permanently removed.
+        </p>
+
+        <p>Are you sure you want to continue?</p>
+
+        <button class="reset-btn"
+                onclick="resetProgress()">
+
+            Yes, Reset
+
+        </button>
+
+        <button class="close-btn"
+                onclick="cancelReset()">
+
+            Cancel
+
+        </button>
+
+    </dialog>
+
+
+    <script>
+
+        // Start Game
+
+        function startGame() {
+
+            window.location.href = "levels.html";
+
+        }
+
+
+        // Continue Game
+
+        function continueGame() {
+
+            let level = Number(
+                localStorage.getItem("unlockedLevel")
+            ) || 1;
+
+            localStorage.setItem(
+                "selectedLevel",
+                level
+            );
+
+            window.location.href = "game.html";
+
+        }
+
+
+        // How to Play
+
+        function showHelp() {
+
+            document.getElementById(
+                "helpBox"
+            ).showModal();
+
+        }
+
+        function closeHelp() {
+
+            document.getElementById(
+                "helpBox"
+            ).close();
+
+        }
+
+
+        // Settings
+
+        function openSettings() {
+
+            document.getElementById(
+                "settingsBox"
+            ).showModal();
+
+        }
+
+        function closeSettings() {
+
+            document.getElementById(
+                "settingsBox"
+            ).close();
+
+        }
+
+
+        // Reset Confirmation
+
+        function showReset() {
+
+            closeSettings();
+
+            document.getElementById(
+                "resetBox"
+            ).showModal();
+
+        }
+
+        function cancelReset() {
+
+            document.getElementById(
+                "resetBox"
+            ).close();
+
+            openSettings();
+
+        }
+
+
+        // Reset Saved Progress
+
+        function resetProgress() {
+
+            localStorage.removeItem("levelStars");
+
+            localStorage.removeItem("unlockedLevel");
+
+            localStorage.removeItem("selectedLevel");
+
+            location.reload();
+
+        }
+
+
+        // Load Saved Progress
+
+        function loadProgress() {
+
+            let stars = JSON.parse(
+                localStorage.getItem("levelStars")
+            ) || {};
+
+            let unlocked = Number(
+                localStorage.getItem("unlockedLevel")
+            ) || 1;
+
+            let total = 0;
+
+            for (let key in stars) {
+
+                total += stars[key];
+
+            }
+
+            document.getElementById(
+                "totalStars"
+            ).textContent = total;
+
+            document.getElementById(
+                "settingsStars"
+            ).textContent = total + " / 60";
+
+            document.getElementById(
+                "settingsLevel"
+            ).textContent = unlocked + " / 20";
+
+
+            // Show Continue Button
+
+            let continueButton =
+                document.getElementById("continueButton");
+
+            if (stars[20]) {
+
+                continueButton.hidden = false;
+
+                continueButton.textContent =
+                    "🏆 Replay Levels";
+
+                continueButton.onclick = startGame;
+
+            } else if (unlocked > 1) {
+
+                continueButton.hidden = false;
+
+                continueButton.textContent =
+                    "▶ Continue Level " + unlocked;
+
+                continueButton.onclick = continueGame;
+
+            } else {
+
+                continueButton.hidden = true;
+
+            }
+
+        }
+
+        window.addEventListener(
+            "pageshow",
+            loadProgress
+        );
+
+    </script>
+
+<script src="volume.js"></script>
+
+</body>
+
+</html>

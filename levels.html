@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gahana Puzzle - Levels</title>
+
+    <link rel="stylesheet" href="levels.css">
+</head>
+
+<body>
+
+    <header>
+
+        <a href="index.html" class="back">
+            ←
+        </a>
+
+        <h1>Select Level</h1>
+
+        <div class="stars">
+            ⭐ <span id="totalStars">0</span>/60
+        </div>
+
+    </header>
+
+    <main>
+
+        <div class="world-title">
+
+            <h2 id="worldName">Identify Pattern</h2>
+
+            <p id="levelInfo">Levels 1–5</p>
+
+        </div>
+
+        <div id="levelMap"></div>
+
+        <div class="navigation">
+
+            <button onclick="previousWorld()"
+                    id="previous">
+                ◀
+            </button>
+
+            <span id="worldNumber">1 / 4</span>
+
+            <button onclick="nextWorld()"
+                    id="next">
+                ▶
+            </button>
+
+        </div>
+
+        <p id="message"></p>
+
+    </main>
+
+    <script src="levels.js"></script>
+
+    <script src="volume.js"></script>
+
+    <script src="refresh.js"></script>
+
+    
+</body>
+
+</html>

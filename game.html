@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gahana Puzzle - Play</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Game Header -->
+
+    <header>
+
+        <a href="levels.html" class="back">
+            ←
+        </a>
+
+        <div class="level-box">
+            Level <span id="level">1</span>
+        </div>
+
+        <div id="lives">
+            ❤️ ❤️ ❤️
+        </div>
+
+    </header>
+
+    <!-- Progress Bar -->
+
+    <div class="progress-track">
+
+        <div id="progress"></div>
+
+    </div>
+
+    <!-- Main Game -->
+
+    <main class="game-card">
+
+        <h1 id="question">
+            Which pattern is this?
+        </h1>
+
+        <div class="game-content">
+
+            <!-- Puzzle Board -->
+
+            <div id="board"></div>
+
+            <!-- Answer Options -->
+
+            <div class="answer-section">
+
+                <div id="answers"></div>
+
+                <button id="hintButton">
+                    💡 Hint
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Feedback -->
+
+        <p id="message"></p>
+
+        <button id="nextButton" hidden>
+            Next Level ▶
+        </button>
+
+    </main>
+
+    <script src="puzzles.js"></script>
+    <script src="play.js"></script>
+
+<script src="volume.js"></script>
+
+<script src="refresh.js"></script>
+
+</body>
+
+</html>

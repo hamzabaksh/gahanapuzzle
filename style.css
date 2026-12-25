@@ -1,0 +1,745 @@
+/* Basic Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background: linear-gradient(
+        180deg,
+        #23adff,
+        #70d7ff,
+        #c9f6ff
+    );
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #321260;
+
+    padding: 25px;
+}
+
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    max-width: 1100px;
+    margin: auto;
+}
+
+.back,
+.level-box,
+#lives {
+    background: white;
+
+    padding: 15px 25px;
+
+    border-radius: 25px;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    box-shadow: 0 7px 0 #b3c8e8;
+}
+
+.back {
+    text-decoration: none;
+    color: #321260;
+    font-size: 30px;
+}
+
+
+/* Progress Bar */
+
+.progress-track {
+    max-width: 850px;
+    height: 22px;
+
+    background: #ffffff;
+
+    margin: 35px auto;
+
+    border-radius: 30px;
+
+    padding: 4px;
+
+    box-shadow: 0 5px 0 #a5c9ed;
+}
+
+#progress {
+    height: 100%;
+    width: 5%;
+
+    background: linear-gradient(
+        90deg,
+        #65f48b,
+        #19cc77
+    );
+
+    border-radius: 30px;
+
+    transition: width 0.5s ease;
+}
+
+
+/* Game Card */
+
+.game-card {
+    max-width: 950px;
+
+    margin: 40px auto;
+
+    background: #ffffff;
+
+    border-radius: 40px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    box-shadow:
+        0 12px 0 #c2d9ee,
+        0 20px 35px #4279ad44;
+
+    animation: appear 0.5s ease;
+}
+
+h1 {
+    font-size: 36px;
+
+    margin-bottom: 35px;
+}
+
+
+/* Game Layout */
+
+.game-content {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-evenly;
+
+    gap: 40px;
+}
+
+
+/* Pattern Board */
+
+#board {
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 12px;
+
+    width: min(100%, 320px);
+
+    aspect-ratio: 1;
+
+    padding: 30px;
+
+    background: #f5f2ff;
+
+    border-radius: 30px;
+
+    box-shadow:
+        inset 0 5px 12px #d8d0ef,
+        0 6px 12px #d4cce5;
+}
+
+
+/* Pattern Dots */
+
+.cell {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    aspect-ratio: 1;
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.dot {
+    background: linear-gradient(
+        145deg,
+        #df72ff,
+        #a81df0,
+        #7200cb
+    );
+
+    box-shadow:
+        0 5px 0 #6500aa,
+        inset 3px 4px 5px #ffffff66;
+}
+
+
+/* Answer Options */
+
+.answer-section {
+    width: min(100%, 400px);
+}
+
+#answers {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+button {
+    font-family: inherit;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: transform 0.2s;
+}
+
+.answer-btn {
+    background: linear-gradient(
+        #ffffff,
+        #f1efff
+    );
+
+    border: 2px solid #e1dcfa;
+
+    border-radius: 20px;
+
+    padding: 22px 12px;
+
+    color: #321260;
+
+    font-size: 21px;
+
+    box-shadow: 0 7px 0 #b7afd9;
+}
+
+button:enabled:hover {
+    transform: translateY(-4px);
+}
+
+button:enabled:active {
+    transform: translateY(4px);
+}
+
+
+/* Correct Answer */
+
+.correct {
+    background: #67edab;
+
+    color: #075433;
+
+    box-shadow: 0 7px 0 #1eb371;
+}
+
+
+/* Wrong Answer */
+
+.wrong {
+    background: #ff929d;
+
+    color: #851d32;
+
+    box-shadow: 0 7px 0 #e4526b;
+}
+
+
+/* Hint Button */
+
+#hintButton {
+    margin-top: 35px;
+
+    padding: 15px 45px;
+
+    border: 2px solid #ffdf79;
+
+    border-radius: 30px;
+
+    font-size: 23px;
+
+    color: #492d00;
+
+    background: linear-gradient(
+        #ffe474,
+        #ffb600
+    );
+
+    box-shadow: 0 7px 0 #e88b00;
+}
+
+
+/* Feedback */
+
+#message {
+    margin-top: 35px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    min-height: 30px;
+}
+
+
+/* Next Level */
+
+#nextButton {
+    margin-top: 20px;
+
+    padding: 17px 40px;
+
+    background: linear-gradient(
+        #ce47ff,
+        #8500dc
+    );
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 22px;
+
+    color: white;
+
+    box-shadow: 0 7px 0 #6100a3;
+}
+
+
+/* Entrance Animation */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Mobile Design */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .game-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .game-card {
+        padding: 25px 15px;
+        margin-top: 20px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .back,
+    .level-box,
+    #lives {
+        font-size: 17px;
+        padding: 12px;
+    }
+
+    #board {
+        max-width: 270px;
+        padding: 22px;
+        gap: 10px;
+    }
+
+    .answer-btn {
+        font-size: 17px;
+        padding: 17px 8px;
+    }
+
+    #answers {
+        gap: 14px;
+    }
+
+}
+
+/* Missing Dot Puzzle */
+
+.empty-cell {
+    background: #e4ddf7;
+
+    border: 2px dashed #ac92e3;
+
+    cursor: pointer;
+
+    box-shadow: inset 0 3px 5px #c2b6df;
+}
+
+.empty-cell:hover {
+    background: #caa5ff;
+}
+
+.empty-cell.correct {
+    background: #41df9c;
+    border: none;
+    box-shadow: 0 4px 0 #15a96a;
+}
+
+.empty-cell.wrong {
+    background: #ff9191;
+    border: 2px solid #ed5b5b;
+}
+
+
+/* Instructions */
+
+.instruction {
+    font-size: 23px;
+    font-weight: bold;
+
+    grid-column: 1 / -1;
+
+    color: #58218f;
+
+    line-height: 1.5;
+}
+
+
+/* Number Puzzle */
+
+#board.number-board {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 32px;
+    font-weight: 900;
+
+    color: #7114cc;
+
+    line-height: 1.7;
+
+    background: linear-gradient(
+        145deg,
+        #f8f1ff,
+        #e9dcff
+    );
+}
+
+
+/* Odd One Out */
+
+#board.odd-board {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+
+    padding: 15px;
+}
+
+.mini-pattern {
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 5px;
+
+    padding: 12px;
+
+    min-width: 0;
+
+    background: white;
+
+    border: 3px solid #ded1f8;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 0 #c8b7e7;
+}
+
+.mini-pattern .dot {
+    box-shadow: 0 2px 0 #6800a8;
+}
+
+.mini-pattern.correct {
+    background: #bcffda;
+    border-color: #28c76f;
+}
+
+.mini-pattern.wrong {
+    background: #ffd5d5;
+    border-color: #ff5252;
+}
+
+/* ==========================
+   REWARD POPUP
+========================== */
+
+.reward-popup {
+
+    margin: auto;
+
+    width: min(90%, 450px);
+
+    padding: 35px;
+
+    border: 5px solid white;
+
+    border-radius: 35px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #f1edff
+    );
+
+    text-align: center;
+
+    color: #321260;
+
+    box-shadow:
+        0 12px 0 #bdb1e8,
+        0 25px 60px #36166b55;
+
+    animation: popupEntry 0.4s ease;
+}
+
+
+/* Background Blur */
+
+.reward-popup::backdrop {
+
+    background: rgba(25, 18, 65, 0.55);
+
+    backdrop-filter: blur(7px);
+}
+
+
+/* Trophy */
+
+.trophy {
+
+    font-size: 85px;
+
+    margin-bottom: 15px;
+
+    animation: trophyFloat 2s ease-in-out infinite;
+}
+
+
+/* Heading */
+
+.reward-popup h2 {
+
+    font-size: 32px;
+
+    color: #6814bc;
+
+    margin-bottom: 15px;
+}
+
+.reward-popup h3 {
+
+    font-size: 23px;
+
+    margin-bottom: 12px;
+}
+
+.reward-popup p {
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+
+/* Stars */
+
+.reward-stars {
+
+    font-size: 48px;
+
+    margin: 20px 0;
+
+    animation: starPop 0.6s ease;
+}
+
+
+/* Next Level Button */
+
+.reward-next {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 17px;
+
+    background: linear-gradient(
+        #d354ff,
+        #8500df
+    );
+
+    border: none;
+
+    border-radius: 25px;
+
+    color: white;
+
+    font-size: 22px;
+
+    box-shadow: 0 7px 0 #5e0ca4;
+}
+
+
+/* Map Button */
+
+.reward-map {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    border: 2px solid #e4dcff;
+
+    border-radius: 25px;
+
+    background: white;
+
+    color: #351566;
+
+    font-size: 20px;
+
+    box-shadow: 0 6px 0 #c4b9ec;
+}
+
+
+/* Result Card */
+
+.result-box {
+
+    background: #eae2ff;
+
+    border-radius: 22px;
+
+    padding: 20px;
+
+    margin-top: 20px;
+}
+
+
+/* Popup Animation */
+
+@keyframes popupEntry {
+
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Trophy Animation */
+
+@keyframes trophyFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+
+/* Star Animation */
+
+@keyframes starPop {
+
+    0% {
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* Mobile Design */
+
+@media (max-width: 600px) {
+
+    .reward-popup {
+        padding: 25px;
+    }
+
+    .trophy {
+        font-size: 65px;
+    }
+
+    .reward-popup h2 {
+        font-size: 27px;
+    }
+
+    .reward-stars {
+        font-size: 38px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reward-popup,
+    .trophy,
+    .reward-stars {
+        animation: none;
+    }
+
+}
+
+
+/* ==================================
+   CONFETTI CELEBRATION
+================================== */
